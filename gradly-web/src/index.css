@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Frosted Glass & Gradient Mesh Workspace Canvas */
+.gradient-mesh-canvas {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(186, 230, 253, 0.72) 0%, transparent 42%),
+    radial-gradient(circle at 92% 36%, rgba(125, 211, 252, 0.45) 0%, transparent 40%),
+    radial-gradient(circle at 52% 66%, rgba(199, 210, 254, 0.52) 0%, transparent 46%),
+    radial-gradient(circle at 18% 95%, rgba(221, 214, 254, 0.58) 0%, transparent 45%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.72);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 20px 44px rgba(59, 130, 246, 0.13),
+    0 0 24px rgba(125, 211, 252, 0.22);
+}
+
+.glass-topbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Micro-interaction tombol: subtle glow & mengecil sedikit saat ditekan */
+button,
+.btn-micro {
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    filter 160ms ease;
+}
+
+button:hover:not(:disabled),
+.btn-micro:hover {
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.24), 0 0 14px rgba(125, 211, 252, 0.28);
+}
+
+button:active:not(:disabled),
+.btn-micro:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.34), 0 0 18px rgba(79, 134, 247, 0.42);
+}
+
+/* Hero Animations (GPU-composited) */
+@keyframes heroRibbonDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.02);
+  }
+}
+
+@keyframes heroCardFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-ribbon-drift {
+  animation: heroRibbonDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-card-float {
+  animation: heroCardFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-fade-up-delay-1 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.hero-fade-up-delay-2 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.hero-fade-up-delay-3 {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+/* Scroll Craft Reveal */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glass-card,
+  .glass-card:hover,
+  button,
+  .btn-micro,
+  button:active:not(:disabled),
+  .btn-micro:active {
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-ribbon-drift,
+  .hero-card-float,
+  .hero-fade-up,
+  .hero-fade-up-delay-1,
+  .hero-fade-up-delay-2,
+  .hero-fade-up-delay-3 {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .reveal-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
